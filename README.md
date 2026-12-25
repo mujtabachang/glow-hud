@@ -7,13 +7,17 @@
 Lay it flat under the windshield and read your speed and next turn in the glass,<br>straight from Google Maps.
 
 ![Android 8+](https://img.shields.io/badge/Android-8%2B-55FF8C?style=flat-square&labelColor=0b0f0d)
-![APK 71 KB](https://img.shields.io/badge/APK-71_KB-3DEBFF?style=flat-square&labelColor=0b0f0d)
+![APK 75 KB](https://img.shields.io/badge/APK-75_KB-3DEBFF?style=flat-square&labelColor=0b0f0d)
 ![No libraries](https://img.shields.io/badge/libraries-none-FFC533?style=flat-square&labelColor=0b0f0d)
 ![Java 17](https://img.shields.io/badge/Java-17-FF5CB6?style=flat-square&labelColor=0b0f0d)
 
-<img src="docs/demo.gif" width="800" alt="Glow HUD approaching a left turn: speed, speed limit, lanes, distance and the road ahead">
+<a href="docs/glow-hud.mp4"><img src="docs/film.gif" width="800" alt="A night drive: a phone on the dashboard lights up, and speed, turns and a flyover sign appear in the windshield"></a>
 
-[**Download the app**](GlowHUD.apk) · [How to use it](#use-it-with-google-maps) · [How it works](#how-it-works) · [Build it](#build)
+[**▶ Watch the video, with sound**](docs/glow-hud.mp4)
+
+<sub>The city is computer-made and the image in the glass is shown larger than life. The display itself is drawn by the app.</sub>
+
+[**Download the app**](../../releases/latest) · [How to use it](#use-it-with-google-maps) · [How it works](#how-it-works) · [Build it](#build)
 
 </div>
 
@@ -26,7 +30,12 @@ Lay it flat under the windshield and read your speed and next turn in the glass,
 - **Acceleration and braking** in g, from the phone's own sensors. It learns which way the car points, however the phone lies.
 - **Live car data**, if you have a Bluetooth ELM327 adapter: revs, throttle, coolant and battery.
 - **Its own navigation** with search, lanes and voice, for when you don't want to use Maps.
-- **71 KB.** No libraries, no account, no ads, no tracking.
+- **Updates itself** from this page, when you say so.
+- **75 KB.** No libraries, no account, no ads, no tracking.
+
+<div align="center">
+<img src="docs/demo.gif" width="640" alt="The display itself, approaching a left turn: speed, limit, lanes, distance and the road ahead">
+</div>
 
 ## Four styles, any colour
 
@@ -46,12 +55,19 @@ These pictures are from the built-in demo drive, so the streets and car data are
 
 ## Install
 
-1. Copy [`GlowHUD.apk`](GlowHUD.apk) to the phone and open it. Android asks once to allow installs from that source.
+1. On the phone, open [the newest release](../../releases/latest), download `GlowHUD.apk` and open it. Android asks once to
+   allow installs from your browser.
 2. Open Glow HUD and tap **Allow notification access**. If the switch is greyed out (Android 13 and newer), go to
    **App info**, tap the three dots, choose **Allow restricted settings**, and try again.
 3. Tap **Turn off Maps' floating window**, so that Maps' small picture does not cover the HUD.
 
 Not in the car? Tap **Try a demo drive**.
+
+### Updates
+
+The start screen says when a newer version is out. Tap **Update**, and Android asks you to confirm. The first time, Android
+also asks you to allow Glow HUD to install apps. The app only installs a file that is complete, newer, and signed with the
+same key. It looks at most twice a day, never while the HUD is on, and you can switch it off at the bottom of the start screen.
 
 ## Use it with Google Maps
 
@@ -106,6 +122,7 @@ uses those from Google Maps and Waze, and the song that is playing. To work, it 
 | Overpass | The area around you, to load its streets |
 | OSRM | Your position and destination, to plan a route |
 | Photon | What you search for, and your position to about 1 km |
+| GitHub | Only the question whether there is a newer version |
 
 A place shared from Google Maps may also be looked up through its link and through Android's own address search.
 
@@ -125,7 +142,7 @@ You need JDK 17 and the Android SDK (platform 34).
 
 ```bash
 ./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk
-tests/run.sh                # 311 checks for the logic that needs no phone
+tests/run.sh                # 328 checks for the logic that needs no phone
 ```
 
 Without the project's private key the build is signed with your own debug key. It works the same, but Android only installs
@@ -136,6 +153,16 @@ storeFile=my.jks
 storePassword=...
 keyAlias=...
 ```
+
+### Publish a new version
+
+The app compares the release's tag with its own version, and downloads the `.apk` attached to the release.
+
+1. Raise `versionCode` and `versionName` in `app/build.gradle`.
+2. Build with the project's key, and name the file `GlowHUD.apk`.
+3. `gh release create v1.5 GlowHUD.apk --title "Glow HUD 1.5" --notes "What is new"`, with the same number as `versionName`.
+
+A fork should put its own repository in `REPO` in `app/build.gradle`, so that it does not look for updates here.
 
 ## Credits
 
