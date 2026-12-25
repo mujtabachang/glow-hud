@@ -1,0 +1,16 @@
+# build output
+.gradle/
+build/
+captures/
+*.log
+
+# this computer only
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# signing key: never publish
+keystore.properties
+*.jks
+*.keystore
