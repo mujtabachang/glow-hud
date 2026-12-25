@@ -27,7 +27,7 @@ final class Net {
 
     static final class Place { String name, detail; double lat, lon; }
 
-    private static String http(String url, String post) throws IOException {
+    static String http(String url, String post) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(8000);
         c.setReadTimeout(20000);

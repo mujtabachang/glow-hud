@@ -12,8 +12,10 @@ android {
         applicationId 'app.glowhud'
         minSdk 26
         targetSdk 34
-        versionCode 5
-        versionName '1.3'
+        versionCode 6
+        versionName '1.4'
+        // Where the app looks for updates. A fork should name its own repository here.
+        buildConfigField 'String', 'REPO', '"mujtabachang/glow-hud"'
     }
     signingConfigs {
         release {

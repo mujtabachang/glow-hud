@@ -1,6 +1,7 @@
 # build output
 .gradle/
 build/
+*.apk
 captures/
 *.log
 

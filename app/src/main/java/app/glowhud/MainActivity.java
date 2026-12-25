@@ -48,7 +48,8 @@ public final class MainActivity extends Activity {
     private Prefs prefs;
     private HudView preview;
     private Tilt tilt;
-    private TextView mapsState, mapsRaw, mapsButton, mapsHelp, start, routeState, routeStop, obdState;
+    private TextView mapsState, mapsRaw, mapsButton, mapsHelp, start, routeState, routeStop, obdState, updateTitle, updateNotes, updateState, updateNow, versionState;
+    private LinearLayout update;
     private LinearLayout results, styles, colors, units;
     private SeekBar hue;
     private EditText search;
@@ -68,6 +69,13 @@ public final class MainActivity extends Activity {
 
         text(col, "Glow HUD", 26, TEXT, true);
         text(col, "Lay the phone flat under the windshield. Your speed and next turn appear in the glass.", 14, DIM, false);
+
+        update = card(col, "Update");
+        updateTitle = (TextView) update.getChildAt(0);
+        updateNotes = text(update, "", 14, DIM, false);
+        updateNow = button(update, "Update", true, v -> Updater.install(this));
+        updateState = text(update, "", 14, TEXT, false);
+        link(update, "Open the download page", v -> open(new Intent(Intent.ACTION_VIEW, Uri.parse(Updater.PAGE))));
 
         preview = new HudView(this);
         preview.setOutlineProvider(new ViewOutlineProvider() {
@@ -161,18 +169,39 @@ public final class MainActivity extends Activity {
         obdState = text(car, "", 14, DIM, false);
         button(car, "Choose adapter", false, v -> chooseObd());
 
+        LinearLayout about = card(col, "Version " + BuildConfig.VERSION_NAME);
+        toggle(about, "Look for updates on GitHub", "updates", true, true);
+        versionState = text(about, "", 14, DIM, false);
+        button(about, "Check now", false, v -> Updater.check(this, true));
+
         text(col, "Map data © OpenStreetMap contributors. To load it, the app sends your position, rounded to about 100 m, to Overpass servers. "
-                + "Searching uses Photon, and drawing the whole route uses OSRM, which receives your exact position and destination. A shared place may be looked up with Google. "
+                + "Searching uses Photon, and drawing the whole route uses OSRM, which receives your exact position and destination. A shared place may be looked up with Google. Looking for updates asks GitHub for the newest version. "
                 + "What Google Maps shows stays on this phone.", 12, DIM, false);
         shared(getIntent());
     }
 
-    @Override protected void onStart() { super.onStart(); preview.source = new Demo(this, prefs.miles()); style(); }
-    @Override protected void onStop() { super.onStop(); preview.source = null; }
+    @Override protected void onStart() { super.onStart(); preview.source = new Demo(this, prefs.miles()); style(); Updater.changed = this::updates; Updater.check(this, false); updates(); }
+    @Override protected void onStop() { super.onStop(); preview.source = null; Updater.changed = null; }
+
+    private void updates() {
+        Updater.Release r = Updater.found;
+        update.setVisibility(r == null ? View.GONE : View.VISIBLE);
+        versionState.setText(r == null ? Updater.note : "Version " + r.version + " is ready, at the top of this screen.");
+        versionState.setVisibility(r == null && Updater.note.isEmpty() ? View.GONE : View.VISIBLE);
+        if (r == null) return;
+        updateTitle.setText("Version " + r.version + " is available");
+        updateNotes.setText(r.notes);
+        updateNotes.setVisibility(r.notes.isEmpty() ? View.GONE : View.VISIBLE);
+        updateNow.setEnabled(!Updater.busy);
+        updateNow.setAlpha(Updater.busy ? 0.5f : 1);
+        updateState.setText(Updater.note);
+        updateState.setVisibility(Updater.note.isEmpty() ? View.GONE : View.VISIBLE);
+    }
 
     @Override protected void onResume() {
         super.onResume();
         refresh();
+        Updater.resume(this);
         if (prefs.on("auto", true)) { tilt = new Tilt(this, true, this::startHud); tilt.start(); }
     }
 
@@ -382,6 +411,7 @@ public final class MainActivity extends Activity {
         preview.layout = prefs.layout();
         preview.color = c;
         start.setBackground(press(shape(c, c, 12)));
+        updateNow.setBackground(press(shape(c, c, 12)));
         mark(styles, prefs.layout(), c);
         mark(units, prefs.num("units", 0), c);
         for (int i = 0; i < colors.getChildCount(); i++) {
