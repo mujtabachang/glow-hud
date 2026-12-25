@@ -169,3 +169,7 @@ A fork should put its own repository in `REPO` in `app/build.gradle`, so that it
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through
 [Overpass](https://overpass-api.de), [Photon](https://photon.komoot.io) and [OSRM](https://project-osrm.org).
 The idea was inspired by Halo HUD. Glow HUD is an independent project, not connected with Google, Waze or Halo HUD.
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it, as long as you keep the licence text.
