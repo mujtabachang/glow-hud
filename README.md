@@ -7,7 +7,7 @@
 Lay it flat under the windshield and read your speed and next turn in the glass,<br>straight from Google Maps.
 
 ![Android 8+](https://img.shields.io/badge/Android-8%2B-55FF8C?style=flat-square&labelColor=0b0f0d)
-![APK 75 KB](https://img.shields.io/badge/APK-75_KB-3DEBFF?style=flat-square&labelColor=0b0f0d)
+![APK 76 KB](https://img.shields.io/badge/APK-76_KB-3DEBFF?style=flat-square&labelColor=0b0f0d)
 ![No libraries](https://img.shields.io/badge/libraries-none-FFC533?style=flat-square&labelColor=0b0f0d)
 ![Java 17](https://img.shields.io/badge/Java-17-FF5CB6?style=flat-square&labelColor=0b0f0d)
 
@@ -31,7 +31,7 @@ Lay it flat under the windshield and read your speed and next turn in the glass,
 - **Live car data**, if you have a Bluetooth ELM327 adapter: revs, throttle, coolant and battery.
 - **Its own navigation** with search, lanes and voice, for when you don't want to use Maps.
 - **Updates itself** from this page, when you say so.
-- **75 KB.** No libraries, no account, no ads, no tracking.
+- **76 KB.** No libraries, no account, no ads, no tracking.
 
 <div align="center">
 <img src="docs/demo.gif" width="640" alt="The display itself, approaching a left turn: speed, limit, lanes, distance and the road ahead">
@@ -129,7 +129,8 @@ A place shared from Google Maps may also be looked up through its link and throu
 ## Good to know
 
 - Limits, cameras and bumps are only as complete as OpenStreetMap is in your area.
-- Camera warnings are off in Germany, Switzerland and France, where drivers may not use them.
+- Drivers may not use speed camera warnings in Germany. They start switched off there, and you decide. In Switzerland and
+  France they stay off.
 - Google can change its notification at any time, and the reading may then need an update.
 - This is a young project. The car adapter and Waze support have not yet been tried with the real thing. Reports are welcome.
 
@@ -142,7 +143,7 @@ You need JDK 17 and the Android SDK (platform 34).
 
 ```bash
 ./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk
-tests/run.sh                # 328 checks for the logic that needs no phone
+tests/run.sh                # 336 checks for the logic that needs no phone
 ```
 
 Without the project's private key the build is signed with your own debug key. It works the same, but Android only installs

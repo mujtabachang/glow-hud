@@ -160,6 +160,9 @@ public class CoreTest {
         for (String[] v : new String[][]{{"v1.4", "1.3"}, {"1.10", "1.9"}, {"1.2.1", "1.2"}, {"2", "1.9.9"}, {"v1.4.1-beta", "1.4"}})
             { check(v[0] + " is newer than " + v[1], Version.newer(v[0], v[1])); check(v[1] + " is not newer than " + v[0], !Version.newer(v[1], v[0])); }
         for (String v : new String[]{"1.4", "v1.4", "1.4.0", "", "latest", null, "99999999999"}) check("not an update: " + v, !Version.newer(v, "1.4"));
+        eq("cameras in Germany: the user decides", Cameras.ASK, Cameras.rule("DE"));
+        for (String c : new String[]{"CH", "FR"}) eq("cameras off in " + c, Cameras.OFF, Cameras.rule(c));
+        for (String c : new String[]{"AT", "GB", "EC", "", null}) eq("cameras allowed: " + c, Cameras.ON, Cameras.rule(c));
         flyovers();
         accel();
         ramps();

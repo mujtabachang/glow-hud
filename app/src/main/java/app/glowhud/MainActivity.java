@@ -156,8 +156,7 @@ public final class MainActivity extends Activity {
         toggle(set, "Turn the picture around (charging cable on the other side)", "flip", false, true);
         toggle(set, "Open when laid flat, close when picked up", "auto", true, true);
         toggle(set, "Full brightness", "bright", true, true);
-        boolean ban = prefs.camerasBanned();
-        toggle(set, ban ? "Speed camera warnings (not allowed in your country)" : "Speed camera warnings", "cams", true, !ban);
+        cameraToggle(set);
         toggle(set, "Speed bump warnings", "bumps", true, true);
         toggle(set, "Flyover and underpass signs", "levels", true, true);
         toggle(set, "Beep when over the limit", "beep", true, true);
@@ -508,7 +507,22 @@ public final class MainActivity extends Activity {
         row.addView(t, lp);
     }
 
-    private void toggle(LinearLayout to, String s, String key, boolean def, boolean enabled) {
+    /** In Germany the switch starts off, and turning it on says first what the law is. */
+    private void cameraToggle(LinearLayout to) {
+        int rule = Cameras.rule(prefs.country());
+        if (rule == Cameras.ON) { toggle(to, "Speed camera warnings", "cams", true, true); return; }
+        if (rule == Cameras.OFF) { toggle(to, "Speed camera warnings (not allowed in your country)", "cams", true, false); return; }
+        toggle(to, "Speed camera warnings (drivers may not use them in Germany)", "camsAsk", false, true).setOnCheckedChangeListener((v, on) -> {
+            if (!on || prefs.on("camsAsk", false)) { prefs.set("camsAsk", on); return; }
+            v.setChecked(false);
+            new AlertDialog.Builder(this).setTitle("Speed camera warnings")
+                    .setMessage("In Germany, drivers may not use speed camera warnings. You can be fined, also when a passenger uses them for you.\n\nThe decision is yours.")
+                    .setNegativeButton("Keep off", null)
+                    .setPositiveButton("Turn on", (d, i) -> { prefs.set("camsAsk", true); v.setChecked(true); }).show();
+        });
+    }
+
+    private Switch toggle(LinearLayout to, String s, String key, boolean def, boolean enabled) {
         Switch w = new Switch(this);
         w.setText(s);
         w.setTextSize(15);
@@ -519,5 +533,6 @@ public final class MainActivity extends Activity {
         w.setSwitchPadding(dp(12));
         w.setOnCheckedChangeListener((v, on) -> prefs.set(key, on));
         add(to, w, 2);
+        return w;
     }
 }

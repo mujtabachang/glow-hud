@@ -46,7 +46,9 @@ final class Prefs {
 
     boolean yards() { return country().equals("GB"); }
 
-    /** Camera warnings are against the law for drivers in these countries. */
-    boolean camerasBanned() { String s = country(); return !s.isEmpty() && "DE CH FR".contains(s); }
-    boolean cameras() { return on("cams", true) && !camerasBanned(); }
+    /** The choice made where drivers may not use camera warnings is kept apart, so it never comes from another country. */
+    boolean cameras() {
+        int rule = Cameras.rule(country());
+        return rule == Cameras.ON ? on("cams", true) : rule == Cameras.ASK && on("camsAsk", false);
+    }
 }
