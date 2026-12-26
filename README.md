@@ -11,9 +11,9 @@ Lay it flat under the windshield and read your speed and next turn in the glass,
 ![No libraries](https://img.shields.io/badge/libraries-none-FFC533?style=flat-square&labelColor=0b0f0d)
 ![Java 17](https://img.shields.io/badge/Java-17-FF5CB6?style=flat-square&labelColor=0b0f0d)
 
-<a href="docs/glow-hud.mp4"><img src="docs/film.gif" width="800" alt="A night drive: a phone on the dashboard lights up, and speed, turns and a flyover sign appear in the windshield"></a>
+https://github.com/user-attachments/assets/dc05f934-47a4-4b4d-987d-6847d39893b2
 
-[**▶ Watch the video, with sound**](docs/glow-hud.mp4)
+<sub>The player starts muted, so turn the sound on. No player here? [Open the video](docs/glow-hud.mp4).</sub>
 
 <sub>The city is computer-made and the image in the glass is shown larger than life. The display itself is drawn by the app.</sub>
 
